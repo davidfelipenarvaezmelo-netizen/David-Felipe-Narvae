@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import MapView from './components/MapView';
@@ -11,6 +11,8 @@ import DesktopSidebar from './components/DesktopSidebar';
 import DesktopHeader from './components/DesktopHeader';
 import DesktopSummary from './components/DesktopSummary';
 import AuthModal from './components/AuthModal';
+import SafeRoutesPanel from './components/SafeRoutesPanel';
+import SafeRoutesSheet from './components/SafeRoutesSheet';
 import useMediaQuery from './hooks/useMediaQuery';
 import { fetchReports, fetchAlerts, createReportApi, confirmReportApi } from './services/api';
 import { initSocket, emitPanicAlert } from './services/socket';
@@ -26,12 +28,16 @@ const TAB_META = {
   },
   alerts: {
     title: 'Alertas en vivo',
-    subtitle: 'Canal de emergencias y señales SOS recibidas',
+    subtitle: 'Canal de emergencias y seÃ±ales SOS recibidas',
+  },
+  routes: {
+    title: 'Rutas seguras',
+    subtitle: 'Corredores priorizados con los informes del Observatorio del Delito de Pasto',
   },
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('map'); // 'map' | 'list' | 'alerts'
+  const [activeTab, setActiveTab] = useState('map'); // 'map' | 'routes' | 'list' | 'alerts'
   const [reports, setReports] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [isSocketConnected, setIsSocketConnected] = useState(false);
@@ -41,7 +47,13 @@ export default function App() {
   const [activeBannerAlert, setActiveBannerAlert] = useState(null);
   const [unreadAlertsCount, setUnreadAlertsCount] = useState(1);
 
-  // Layout independiente: móvil (< 1024px) vs escritorio (>= 1024px)
+  // Rutas seguras (capa del mapa + panel de anÃ¡lisis)
+  const [showRoutes, setShowRoutes] = useState(true);
+  const [activeRouteId, setActiveRouteId] = useState(null);
+  const [routesMode, setRoutesMode] = useState('dia');
+  const [isRoutesSheetOpen, setIsRoutesSheetOpen] = useState(false);
+
+  // Layout independiente: mÃ³vil (< 1024px) vs escritorio (>= 1024px)
   const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   // Cargar datos iniciales
@@ -71,7 +83,7 @@ export default function App() {
     const handleNewReport = (newReport) => {
       setReports((prev) => [newReport, ...prev]);
       setActiveBannerAlert({
-        title: `🚨 Nueva Zona de Riesgo: ${newReport.category}`,
+        title: `ðŸš¨ Nueva Zona de Riesgo: ${newReport.category}`,
         message: newReport.title,
       });
     };
@@ -81,25 +93,25 @@ export default function App() {
       setAlerts((prev) => [alert, ...prev]);
       setUnreadAlertsCount((c) => c + 1);
       setActiveBannerAlert({
-        title: `⚠️ ${alert.title}`,
+        title: `âš ï¸ ${alert.title}`,
         message: alert.message,
       });
     };
 
-    // Evento: Señal de pánico SOS recibida en vivo
+    // Evento: SeÃ±al de pÃ¡nico SOS recibida en vivo
     const handlePanicAlert = (sosData) => {
       const panicObj = {
         _id: sosData.id,
-        title: '🚨 ¡SEÑAL DE PÁNICO SOS!',
+        title: 'ðŸš¨ Â¡SEÃ‘AL DE PÃNICO SOS!',
         message: `${sosData.message} (Cerca a tus inmediaciones)`,
         level: 'Emergencia',
         createdAt: sosData.timestamp,
-        zoneName: 'Ubicación en vivo del usuario',
+        zoneName: 'UbicaciÃ³n en vivo del usuario',
       };
       setAlerts((prev) => [panicObj, ...prev]);
       setUnreadAlertsCount((c) => c + 1);
       setActiveBannerAlert({
-        title: '🚨 ALERTA SOS INMEDIATA',
+        title: 'ðŸš¨ ALERTA SOS INMEDIATA',
         message: panicObj.message,
       });
     };
@@ -159,16 +171,16 @@ export default function App() {
     await confirmReportApi(reportId);
   };
 
-  // Emitir señal de pánico SOS
+  // Emitir seÃ±al de pÃ¡nico SOS
   const handleSendPanic = (panicData) => {
     emitPanicAlert(panicData);
     setActiveBannerAlert({
-      title: '⚠️ Señal de Pánico Transmitida',
+      title: 'âš ï¸ SeÃ±al de PÃ¡nico Transmitida',
       message: 'Tu aviso SOS ha sido difundido a la red comunitaria.',
     });
   };
 
-  // Navegación compartida por ambos layouts
+  // NavegaciÃ³n compartida por ambos layouts
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     if (tab === 'alerts') setUnreadAlertsCount(0);
@@ -177,6 +189,14 @@ export default function App() {
   const handleOpenReport = (coords = null) => {
     setSelectedCoords(coords);
     setIsReportModalOpen(true);
+  };
+
+  // Seleccionar una ruta segura y llevarla al mapa
+  const handleSelectRoute = (routeId) => {
+    setActiveRouteId((prev) => (prev === routeId ? null : routeId));
+    setShowRoutes(true);
+    setIsRoutesSheetOpen(false);
+    setActiveTab('map');
   };
 
   const modals = (
@@ -210,7 +230,7 @@ export default function App() {
           onDismiss={() => setActiveBannerAlert(null)}
         />
 
-        {/* Navegación lateral (exclusiva de escritorio) */}
+        {/* NavegaciÃ³n lateral (exclusiva de escritorio) */}
         <DesktopSidebar
           activeTab={activeTab}
           onTabChange={handleTabChange}
@@ -234,6 +254,12 @@ export default function App() {
                   <MapView
                     reports={reports}
                     isDesktop
+                    showRoutes={showRoutes}
+                    routesMode={routesMode}
+                    activeRouteId={activeRouteId}
+                    onToggleRoutes={() => setShowRoutes((v) => !v)}
+                    onSelectRoute={handleSelectRoute}
+                    onOpenRoutes={() => setActiveTab('routes')}
                     onSelectLocationToReport={handleSelectLocation}
                     onConfirmReport={handleConfirmReport}
                   />
@@ -248,6 +274,15 @@ export default function App() {
                   />
                 </aside>
               </>
+            ) : activeTab === 'routes' ? (
+              <div className="desktop-page desktop-routes-page">
+                <SafeRoutesPanel
+                  mode={routesMode}
+                  onModeChange={setRoutesMode}
+                  activeRouteId={activeRouteId}
+                  onSelectRoute={handleSelectRoute}
+                />
+              </div>
             ) : (
               <div className="desktop-page">
                 {activeTab === 'list' && (
@@ -269,7 +304,7 @@ export default function App() {
     );
   }
 
-  // ==================== LAYOUT MÓVIL ====================
+  // ==================== LAYOUT MÃ“VIL ====================
   return (
     <div className="mobile-wrapper">
       {/* Banner flotante de alertas en tiempo real */}
@@ -284,11 +319,17 @@ export default function App() {
         onOpenPanic={() => setIsPanicModalOpen(true)}
       />
 
-      {/* Contenido según pestaña activa */}
+      {/* Contenido segÃºn pestaÃ±a activa */}
       <main className="main-viewport">
         {activeTab === 'map' && (
           <MapView
             reports={reports}
+            showRoutes={showRoutes}
+            routesMode={routesMode}
+            activeRouteId={activeRouteId}
+            onToggleRoutes={() => setShowRoutes((v) => !v)}
+            onSelectRoute={handleSelectRoute}
+            onOpenRoutes={() => setIsRoutesSheetOpen(true)}
             onSelectLocationToReport={handleSelectLocation}
             onConfirmReport={handleConfirmReport}
           />
@@ -304,7 +345,16 @@ export default function App() {
         {activeTab === 'alerts' && <AlertsFeed alerts={alerts} />}
       </main>
 
-      {/* Barra de navegación inferior (solo móvil) */}
+      <SafeRoutesSheet
+        isOpen={isRoutesSheetOpen}
+        onClose={() => setIsRoutesSheetOpen(false)}
+        mode={routesMode}
+        onModeChange={setRoutesMode}
+        activeRouteId={activeRouteId}
+        onSelectRoute={handleSelectRoute}
+      />
+
+      {/* Barra de navegaciÃ³n inferior (solo mÃ³vil) */}
       <BottomNav
         activeTab={activeTab}
         setActiveTab={handleTabChange}
@@ -316,4 +366,6 @@ export default function App() {
     </div>
   );
 }
+
+
 

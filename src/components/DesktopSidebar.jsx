@@ -8,11 +8,13 @@ import {
   AlertTriangle,
   LogIn,
   LogOut,
+  Route,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const TABS = [
   { id: 'map', label: 'Mapa', icon: MapPin },
+  { id: 'routes', label: 'Rutas seguras', icon: Route },
   { id: 'list', label: 'Zonas de riesgo', icon: ListFilter },
   { id: 'alerts', label: 'Alertas', icon: Bell },
 ];

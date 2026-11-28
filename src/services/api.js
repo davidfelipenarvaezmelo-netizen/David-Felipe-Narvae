@@ -18,8 +18,8 @@ export const initialMockReports = [
     severity: 'Alta',
     location: {
       type: 'Point',
-      coordinates: [-74.072092, 4.653456], // Bogotá / Coordenadas de ejemplo
-      address: 'Calle 63 con Carrera 13',
+      coordinates: [-77.278288, 1.214611], // Pasto · Plaza de Nariño
+      address: 'Calle 19 con Carrera 25, Centro',
     },
     reportedBy: 'David F.',
     status: 'Activo',
@@ -34,8 +34,8 @@ export const initialMockReports = [
     severity: 'Crítica',
     location: {
       type: 'Point',
-      coordinates: [-74.068211, 4.658792],
-      address: 'Avenida Caracas #68',
+      coordinates: [-77.277904, 1.195646],
+      address: 'Carrera 6 con Calle 16, Chapal',
     },
     reportedBy: 'Comunidad Ciclista',
     status: 'Activo',
@@ -50,8 +50,8 @@ export const initialMockReports = [
     severity: 'Media',
     location: {
       type: 'Point',
-      coordinates: [-74.075432, 4.650123],
-      address: 'Carrera 17 con Calle 60',
+      coordinates: [-77.293389, 1.232534],
+      address: 'Calle 18, Universidad de Nariño (Torobajo)',
     },
     reportedBy: 'Vecino del Sector',
     status: 'Activo',
@@ -63,12 +63,12 @@ export const initialMockReports = [
 export const initialMockAlerts = [
   {
     _id: 'alert_1',
-    title: '⚠️ Precaución en Zona Rosa',
-    message: 'Reporte múltiple de robos en los últimos 20 minutos. Evite transitar en solitario.',
+    title: '⚠️ Precaución en el Centro',
+    message: 'Reporte múltiple de hurtos en los últimos 20 minutos. Evite transitar en solitario.',
     level: 'Peligro',
-    zoneName: 'Chapinero Central',
+    zoneName: 'Centro · Calle 19',
     location: {
-      coordinates: [-74.069, 4.655],
+      coordinates: [-77.278288, 1.214611],
     },
     createdAt: new Date().toISOString(),
   },

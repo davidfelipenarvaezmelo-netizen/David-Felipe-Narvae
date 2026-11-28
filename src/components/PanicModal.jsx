@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { AlertTriangle, X, Radio, PhoneCall } from 'lucide-react';
 
 export default function PanicModal({ isOpen, onClose, onSendPanic }) {
-  const [reason, setReason] = useState('Sospecho que me están siguiendo');
+  const [reason, setReason] = useState('Sospecho que me estÃ¡n siguiendo');
   const [isSending, setIsSending] = useState(false);
 
   if (!isOpen) return null;
@@ -24,7 +24,7 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
         },
         () => {
           onSendPanic({
-            location: { latitude: 4.6534, longitude: -74.072 },
+            location: { latitude: 1.214611, longitude: -77.278288 },
             message: reason,
           });
           setIsSending(false);
@@ -33,7 +33,7 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
       );
     } else {
       onSendPanic({
-        location: { latitude: 4.6534, longitude: -74.072 },
+        location: { latitude: 1.214611, longitude: -77.278288 },
         message: reason,
       });
       setIsSending(false);
@@ -54,7 +54,7 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <AlertTriangle size={24} color="#ef4444" />
             <h2 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#fca5a5' }}>
-              BOTÓN DE PÁNICO (S.O.S)
+              BOTÃ“N DE PÃNICO (S.O.S)
             </h2>
           </div>
           <button
@@ -77,21 +77,21 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
         </div>
 
         <p style={{ fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '16px' }}>
-          Al activar el botón SOS, se enviará una notificación prioritaria con tus coordenadas a todos los usuarios conectados y autoridades de la red comunitaria.
+          Al activar el botÃ³n SOS, se enviarÃ¡ una notificaciÃ³n prioritaria con tus coordenadas a todos los usuarios conectados y autoridades de la red comunitaria.
         </p>
 
         <div className="form-group">
-          <label className="form-label" style={{ color: '#f87171' }}>Motivo de la señal SOS</label>
+          <label className="form-label" style={{ color: '#f87171' }}>Motivo de la seÃ±al SOS</label>
           <select
             className="form-select"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
           >
-            <option value="Sospecho que me están siguiendo">Sospecho que me están siguiendo</option>
+            <option value="Sospecho que me estÃ¡n siguiendo">Sospecho que me estÃ¡n siguiendo</option>
             <option value="Estoy presenciando un robo a mano armada">Estoy presenciando un robo a mano armada</option>
-            <option value="Acoso o agresión física inminente">Acoso o agresión física inminente</option>
-            <option value="Emergencia médica en vía pública">Emergencia médica en vía pública</option>
-            <option value="Pido acompañamiento en la zona">Pido acompañamiento en la zona</option>
+            <option value="Acoso o agresiÃ³n fÃ­sica inminente">Acoso o agresiÃ³n fÃ­sica inminente</option>
+            <option value="Emergencia mÃ©dica en vÃ­a pÃºblica">Emergencia mÃ©dica en vÃ­a pÃºblica</option>
+            <option value="Pido acompaÃ±amiento en la zona">Pido acompaÃ±amiento en la zona</option>
           </select>
         </div>
 
@@ -117,7 +117,7 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
           }}
         >
           <Radio size={20} className="pulse-dot" />
-          <span>{isSending ? 'EMITIENDO SEÑAL...' : 'EMITIR ALERTA SOS AHORA'}</span>
+          <span>{isSending ? 'EMITIENDO SEÃ‘AL...' : 'EMITIR ALERTA SOS AHORA'}</span>
         </button>
 
         <a
@@ -137,10 +137,11 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
           }}
         >
           <PhoneCall size={16} />
-          <span>Llamar directamente al número de emergencia (123)</span>
+          <span>Llamar directamente al nÃºmero de emergencia (123)</span>
         </a>
       </div>
     </div>
   );
 }
+
 

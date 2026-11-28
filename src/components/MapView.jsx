@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import { Crosshair, AlertCircle, ThumbsUp } from 'lucide-react';
+import { Crosshair, AlertCircle, ThumbsUp, Route as RouteIcon, List } from 'lucide-react';
+import SafeRoutesLayer from './SafeRoutesLayer';
+import { CIUDAD } from '../data/rutasSeguras';
 
 // Generador de iconos modernos para Leaflet con HTML/SVG sin problemas de rutas
 const createCustomIcon = (severity) => {
@@ -52,9 +54,20 @@ function MapClickHandler({ onMapClick }) {
   return null;
 }
 
-export default function MapView({ reports, onSelectLocationToReport, onConfirmReport, isDesktop = false }) {
-  // Coordenadas iniciales por defecto (Bogotá, Colombia - ajustable por GPS)
-  const [center, setCenter] = useState([4.653456, -74.072092]);
+export default function MapView({
+  reports,
+  onSelectLocationToReport,
+  onConfirmReport,
+  isDesktop = false,
+  showRoutes = false,
+  routesMode = 'dia',
+  activeRouteId = null,
+  onToggleRoutes,
+  onSelectRoute,
+  onOpenRoutes,
+}) {
+  // Centro de la ciudad analizada (San Juan de Pasto, Nariño)
+  const [center, setCenter] = useState(CIUDAD.centro);
   const [userLocation, setUserLocation] = useState(null);
 
   // Obtener geolocalización del dispositivo
@@ -87,21 +100,45 @@ export default function MapView({ reports, onSelectLocationToReport, onConfirmRe
           <span>
             {isDesktop
               ? 'Haz clic en el mapa para reportar una zona de peligro'
-              : 'Toca el mapa para reportar una zona de peligro'}
+              : 'Toca el mapa para reportar un riesgo'}
           </span>
         </div>
+        <button
+          className={`map-route-pill ${showRoutes ? 'is-on' : ''}`}
+          onClick={onToggleRoutes}
+          title={showRoutes ? 'Ocultar rutas seguras' : 'Mostrar rutas seguras'}
+          aria-pressed={showRoutes}
+        >
+          <RouteIcon size={17} color={showRoutes ? '#34d399' : '#94a3b8'} />
+          <span>Rutas</span>
+        </button>
+        <button
+          className="map-action-fab"
+          onClick={onOpenRoutes}
+          title="Ver el análisis de rutas seguras"
+        >
+          <List size={19} color="#60a5fa" />
+        </button>
         <button
           className="map-action-fab"
           onClick={handleLocateMe}
           title="Centrar en mi ubicación GPS"
         >
-          <Crosshair size={20} color="#60a5fa" />
+          <Crosshair size={19} color="#60a5fa" />
         </button>
       </div>
 
+      {showRoutes && (
+        <div className="map-route-legend">
+          <span><i style={{ background: '#22c55e' }} /> Bajo</span>
+          <span><i style={{ background: '#f59e0b' }} /> Medio</span>
+          <span><i style={{ background: '#ef4444' }} /> Alto</span>
+        </div>
+      )}
+
       <MapContainer
         center={center}
-        zoom={14}
+        zoom={CIUDAD.zoom}
         scrollWheelZoom={true}
         style={{ width: '100%', height: '100%' }}
       >
@@ -114,6 +151,13 @@ export default function MapView({ reports, onSelectLocationToReport, onConfirmRe
           onMapClick={(latlng) => {
             onSelectLocationToReport(latlng);
           }}
+        />
+
+        <SafeRoutesLayer
+          showRoutes={showRoutes}
+          mode={routesMode}
+          activeRouteId={activeRouteId}
+          onSelectRoute={onSelectRoute}
         />
 
         {/* Marcador de ubicación actual del usuario */}

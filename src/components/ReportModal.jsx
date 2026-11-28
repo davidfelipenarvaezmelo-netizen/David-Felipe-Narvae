@@ -22,8 +22,8 @@ export default function ReportModal({ isOpen, onClose, onSubmit, preselectedCoor
   const [severity, setSeverity] = useState('Media');
   const [address, setAddress] = useState('');
   const [reportedBy, setReportedBy] = useState('');
-  const [latitude, setLatitude] = useState(preselectedCoords?.lat || 4.653456);
-  const [longitude, setLongitude] = useState(preselectedCoords?.lng || -74.072092);
+  const [latitude, setLatitude] = useState(preselectedCoords?.lat || 1.214611);
+  const [longitude, setLongitude] = useState(preselectedCoords?.lng || -77.278288);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Si hay sesión, prellenar el alias del reportante
