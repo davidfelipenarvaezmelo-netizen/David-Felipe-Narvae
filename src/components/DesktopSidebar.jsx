@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Shield,
   MapPin,
   ListFilter,
   Bell,
@@ -11,6 +10,7 @@ import {
   Route,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import logo from '../Assets/logo.png';
 
 const TABS = [
   { id: 'map', label: 'Mapa', icon: MapPin },
@@ -33,7 +33,7 @@ export default function DesktopSidebar({
     <aside className="desktop-sidebar">
       <div className="desktop-brand">
         <div className="logo-icon-wrap">
-          <Shield size={22} color="#ffffff" />
+          <img src={logo} alt="" />
         </div>
         <div>
           <h1 className="brand-title">Rutas Seguras</h1>
