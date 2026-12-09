@@ -224,6 +224,10 @@ export default function App() {
 
     return (
       <div className="desktop-shell">
+        <a className="skip-link" href="#main-content">
+          Saltar al contenido
+        </a>
+
         {/* Banner flotante de alertas en tiempo real */}
         <AlertBanner
           alert={activeBannerAlert}
@@ -247,7 +251,7 @@ export default function App() {
             onOpenPanic={() => setIsPanicModalOpen(true)}
           />
 
-          <div className="desktop-content">
+          <div className="desktop-content" id="main-content">
             {activeTab === 'map' ? (
               <>
                 <section className="desktop-map-area">
@@ -271,6 +275,10 @@ export default function App() {
                     alerts={alerts}
                     onConfirmReport={handleConfirmReport}
                     onOpenReport={() => handleOpenReport()}
+                    routesMode={routesMode}
+                    activeRouteId={activeRouteId}
+                    onSelectRoute={handleSelectRoute}
+                    onOpenRoutes={() => setActiveTab('routes')}
                   />
                 </aside>
               </>
@@ -307,6 +315,10 @@ export default function App() {
   // ==================== LAYOUT MÓVIL ====================
   return (
     <div className="mobile-wrapper">
+      <a className="skip-link" href="#main-content">
+        Saltar al contenido
+      </a>
+
       {/* Banner flotante de alertas en tiempo real */}
       <AlertBanner
         alert={activeBannerAlert}
@@ -320,7 +332,7 @@ export default function App() {
       />
 
       {/* Contenido según pestaña activa */}
-      <main className="main-viewport">
+      <main className="main-viewport" id="main-content">
         {activeTab === 'map' && (
           <MapView
             reports={reports}
@@ -366,6 +378,9 @@ export default function App() {
     </div>
   );
 }
+
+
+
 
 
 

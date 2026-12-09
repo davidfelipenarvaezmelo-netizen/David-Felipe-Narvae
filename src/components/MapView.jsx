@@ -27,7 +27,7 @@ const createCustomIcon = (severity) => {
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 12px ${color}88;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
         border: 2px solid #ffffff;
       ">
         <div style="
@@ -116,6 +116,7 @@ export default function MapView({
           className="map-action-fab"
           onClick={onOpenRoutes}
           title="Ver el análisis de rutas seguras"
+          aria-label="Ver el análisis de rutas seguras"
         >
           <List size={19} color="#60a5fa" />
         </button>
@@ -123,6 +124,7 @@ export default function MapView({
           className="map-action-fab"
           onClick={handleLocateMe}
           title="Centrar en mi ubicación GPS"
+          aria-label="Centrar en mi ubicación GPS"
         >
           <Crosshair size={19} color="#60a5fa" />
         </button>
@@ -172,7 +174,7 @@ export default function MapView({
                 background: #3b82f6;
                 border: 3px solid white;
                 border-radius: 50%;
-                box-shadow: 0 0 15px #3b82f6;
+                box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
               "></div>`,
               iconSize: [18, 18],
               iconAnchor: [9, 9],

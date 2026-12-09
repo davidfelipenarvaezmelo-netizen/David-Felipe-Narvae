@@ -41,7 +41,7 @@ export default function BottomNav({ activeTab, setActiveTab, onOpenReport, unrea
                 position: 'absolute',
                 top: -4,
                 right: -6,
-                background: '#ef4444',
+                background: '#dc2626',
                 color: 'white',
                 fontSize: '0.65rem',
                 fontWeight: 'bold',

@@ -44,12 +44,9 @@ export default function AlertsFeed({ alerts, layout = 'list' }) {
               className="alert-card"
               style={{
                 background: '#1a1f33',
-                borderLeft: '4px solid #ef4444',
+                border: '1px solid rgba(239, 68, 68, 0.35)',
                 borderRadius: '12px',
                 padding: '14px',
-                borderTop: '1px solid rgba(255,255,255,0.06)',
-                borderRight: '1px solid rgba(255,255,255,0.06)',
-                borderBottom: '1px solid rgba(255,255,255,0.06)',
               }}
             >
               <div

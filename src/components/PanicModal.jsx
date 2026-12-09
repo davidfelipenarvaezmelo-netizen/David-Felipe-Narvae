@@ -108,7 +108,7 @@ export default function PanicModal({ isOpen, onClose, onSendPanic }) {
             border: 'none',
             borderRadius: '12px',
             cursor: 'pointer',
-            boxShadow: '0 6px 20px rgba(239, 68, 68, 0.5)',
+            boxShadow: '0 6px 20px rgba(0, 0, 0, 0.45)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

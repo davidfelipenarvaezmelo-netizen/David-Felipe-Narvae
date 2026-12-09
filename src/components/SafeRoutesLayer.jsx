@@ -27,8 +27,8 @@ const routeBadgeIcon = (ruta, mode) => {
         background: rgba(9,13,22,0.94);
         border: 2px solid ${color};
         color: #fff;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-weight: 800;
+        font-family: 'Atkinson Hyperlegible', sans-serif;
+        font-weight: 700;
         font-size: 11px;
         padding: 2px 7px;
         border-radius: 999px;
