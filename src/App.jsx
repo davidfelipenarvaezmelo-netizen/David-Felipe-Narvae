@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import MapView from './components/MapView';
@@ -28,7 +28,7 @@ const TAB_META = {
   },
   alerts: {
     title: 'Alertas en vivo',
-    subtitle: 'Canal de emergencias y seÃ±ales SOS recibidas',
+    subtitle: 'Canal de emergencias y señales SOS recibidas',
   },
   routes: {
     title: 'Rutas seguras',
@@ -47,13 +47,13 @@ export default function App() {
   const [activeBannerAlert, setActiveBannerAlert] = useState(null);
   const [unreadAlertsCount, setUnreadAlertsCount] = useState(1);
 
-  // Rutas seguras (capa del mapa + panel de anÃ¡lisis)
+  // Rutas seguras (capa del mapa + panel de análisis)
   const [showRoutes, setShowRoutes] = useState(true);
   const [activeRouteId, setActiveRouteId] = useState(null);
   const [routesMode, setRoutesMode] = useState('dia');
   const [isRoutesSheetOpen, setIsRoutesSheetOpen] = useState(false);
 
-  // Layout independiente: mÃ³vil (< 1024px) vs escritorio (>= 1024px)
+  // Layout independiente: móvil (< 1024px) vs escritorio (>= 1024px)
   const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   // Cargar datos iniciales
@@ -83,7 +83,7 @@ export default function App() {
     const handleNewReport = (newReport) => {
       setReports((prev) => [newReport, ...prev]);
       setActiveBannerAlert({
-        title: `ðŸš¨ Nueva Zona de Riesgo: ${newReport.category}`,
+        title: `🚨 Nueva Zona de Riesgo: ${newReport.category}`,
         message: newReport.title,
       });
     };
@@ -93,25 +93,25 @@ export default function App() {
       setAlerts((prev) => [alert, ...prev]);
       setUnreadAlertsCount((c) => c + 1);
       setActiveBannerAlert({
-        title: `âš ï¸ ${alert.title}`,
+        title: `⚠️ ${alert.title}`,
         message: alert.message,
       });
     };
 
-    // Evento: SeÃ±al de pÃ¡nico SOS recibida en vivo
+    // Evento: Señal de pánico SOS recibida en vivo
     const handlePanicAlert = (sosData) => {
       const panicObj = {
         _id: sosData.id,
-        title: 'ðŸš¨ Â¡SEÃ‘AL DE PÃNICO SOS!',
+        title: '🚨 ¡SEÑAL DE PÁNICO SOS!',
         message: `${sosData.message} (Cerca a tus inmediaciones)`,
         level: 'Emergencia',
         createdAt: sosData.timestamp,
-        zoneName: 'UbicaciÃ³n en vivo del usuario',
+        zoneName: 'Ubicación en vivo del usuario',
       };
       setAlerts((prev) => [panicObj, ...prev]);
       setUnreadAlertsCount((c) => c + 1);
       setActiveBannerAlert({
-        title: 'ðŸš¨ ALERTA SOS INMEDIATA',
+        title: '🚨 ALERTA SOS INMEDIATA',
         message: panicObj.message,
       });
     };
@@ -171,16 +171,16 @@ export default function App() {
     await confirmReportApi(reportId);
   };
 
-  // Emitir seÃ±al de pÃ¡nico SOS
+  // Emitir señal de pánico SOS
   const handleSendPanic = (panicData) => {
     emitPanicAlert(panicData);
     setActiveBannerAlert({
-      title: 'âš ï¸ SeÃ±al de PÃ¡nico Transmitida',
+      title: '⚠️ Señal de Pánico Transmitida',
       message: 'Tu aviso SOS ha sido difundido a la red comunitaria.',
     });
   };
 
-  // NavegaciÃ³n compartida por ambos layouts
+  // Navegación compartida por ambos layouts
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     if (tab === 'alerts') setUnreadAlertsCount(0);
@@ -230,7 +230,7 @@ export default function App() {
           onDismiss={() => setActiveBannerAlert(null)}
         />
 
-        {/* NavegaciÃ³n lateral (exclusiva de escritorio) */}
+        {/* Navegación lateral (exclusiva de escritorio) */}
         <DesktopSidebar
           activeTab={activeTab}
           onTabChange={handleTabChange}
@@ -304,7 +304,7 @@ export default function App() {
     );
   }
 
-  // ==================== LAYOUT MÃ“VIL ====================
+  // ==================== LAYOUT MÓVIL ====================
   return (
     <div className="mobile-wrapper">
       {/* Banner flotante de alertas en tiempo real */}
@@ -319,7 +319,7 @@ export default function App() {
         onOpenPanic={() => setIsPanicModalOpen(true)}
       />
 
-      {/* Contenido segÃºn pestaÃ±a activa */}
+      {/* Contenido según pestaña activa */}
       <main className="main-viewport">
         {activeTab === 'map' && (
           <MapView
@@ -354,7 +354,7 @@ export default function App() {
         onSelectRoute={handleSelectRoute}
       />
 
-      {/* Barra de navegaciÃ³n inferior (solo mÃ³vil) */}
+      {/* Barra de navegación inferior (solo móvil) */}
       <BottomNav
         activeTab={activeTab}
         setActiveTab={handleTabChange}
@@ -366,6 +366,9 @@ export default function App() {
     </div>
   );
 }
+
+
+
 
 
 

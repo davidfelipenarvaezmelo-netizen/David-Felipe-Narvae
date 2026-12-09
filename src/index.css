@@ -750,9 +750,9 @@ body {
 .desktop-map-area .map-floating-bar {
   top: 18px;
   left: 18px;
-  right: auto;
-  width: 430px;
-  max-width: calc(100% - 36px);
+  right: 18px;
+  width: auto;
+  max-width: 680px;
 }
 
 /* ---------- Panel lateral derecho ---------- */
@@ -1890,9 +1890,9 @@ body {
 }
 
 .map-route-pill.is-on {
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(52, 211, 153, 0.55);
-  color: #a7f3d0;
+  background: rgba(6, 78, 59, 0.94);
+  border-color: rgba(52, 211, 153, 0.7);
+  color: #d1fae5;
 }
 
 .map-search-badge span {
@@ -1921,4 +1921,177 @@ body {
 
 .map-floating-bar > button {
   flex: 0 0 auto;
+}
+
+/* ---------- Franjas horarias, comunas y serie ---------- */
+.safe-routes-hours {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.safe-routes-hours h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hour-cell {
+  border-radius: 10px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #64748b;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hour-cell.risk { border-left-color: #ef4444; }
+.hour-cell.warn { border-left-color: #f59e0b; }
+.hour-cell.safe { border-left-color: #22c55e; }
+
+.hour-cell strong {
+  font-size: 0.76rem;
+  color: #f1f5f9;
+}
+
+.hour-cell span {
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.hour-cell p {
+  font-size: 0.67rem;
+  color: #64748b;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.safe-routes-comunas,
+.safe-routes-serie {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comuna-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comuna-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comuna-row .route-badge {
+  margin-top: 1px;
+  flex: 0 0 auto;
+}
+
+.comuna-row strong {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.comuna-row p {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.comuna-barrios {
+  display: block;
+  font-size: 0.66rem;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+.serie-table-wrap {
+  overflow-x: auto;
+}
+
+.serie-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.7rem;
+  min-width: 420px;
+}
+
+.serie-table th,
+.serie-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.serie-table th:first-child,
+.serie-table td:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.serie-table thead th {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.serie-table tbody td {
+  color: #cbd5e1;
+}
+
+.serie-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.serie-nota {
+  font-size: 0.64rem;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+@media (min-width: 1024px) {
+  .hours-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .safe-routes-comunas .comuna-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+
+  .safe-routes-comunas .comuna-row {
+    border-top: none;
+    padding-top: 0;
+  }
 }

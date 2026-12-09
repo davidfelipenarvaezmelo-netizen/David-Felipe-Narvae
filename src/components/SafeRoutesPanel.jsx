@@ -14,10 +14,13 @@ import {
   Info,
   X,
 } from 'lucide-react';
-import { CIUDAD, RUTAS, HALLAZGOS, FUENTES, NOTA } from '../data/rutasSeguras';
+import { CIUDAD, RUTAS, HALLAZGOS, FUENTES, NOTA, PERFIL_HORARIO, COMUNAS, SERIE } from '../data/rutasSeguras';
 
 const nivelClass = (nivel) =>
   nivel === 'Segura' ? 'safe' : nivel === 'Precaución' ? 'warn' : 'risk';
+
+const hourClass = (nivel) =>
+  nivel === 'Riesgo alto' ? 'risk' : nivel === 'Riesgo medio' ? 'warn' : 'safe';
 
 const scoreColor = (score) =>
   score >= 70 ? '#22c55e' : score >= 50 ? '#f59e0b' : '#ef4444';
@@ -32,6 +35,8 @@ export default function SafeRoutesPanel({
 }) {
   const [showAllFindings, setShowAllFindings] = useState(false);
   const [showSources, setShowSources] = useState(false);
+  const [showComunas, setShowComunas] = useState(false);
+  const [showSerie, setShowSerie] = useState(false);
 
   const hallazgos = showAllFindings ? HALLAZGOS : HALLAZGOS.slice(0, 3);
   const promedio = Math.round(
@@ -76,6 +81,25 @@ export default function SafeRoutesPanel({
         <div className="safe-routes-avg">
           <strong style={{ color: scoreColor(promedio) }}>{promedio}</strong>
           <span>promedio</span>
+        </div>
+      </div>
+
+      <div className="safe-routes-hours">
+        <h4>
+          <Clock size={15} /> Franjas horarias críticas
+        </h4>
+        <div className="hours-grid">
+          {PERFIL_HORARIO.map((h) => (
+            <div
+              key={h.franja}
+              className={`hour-cell ${hourClass(h.nivel)}`}
+              title={h.detalle}
+            >
+              <strong>{h.franja}</strong>
+              <span>{h.nivel}</span>
+              <p>{h.detalle}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -157,6 +181,65 @@ export default function SafeRoutesPanel({
         </button>
       </section>
 
+      <section className="safe-routes-comunas">
+        <button className="link-btn" onClick={() => setShowComunas((v) => !v)}>
+          <ShieldAlert size={14} /> Comunas priorizadas ({COMUNAS.length})
+          {showComunas ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </button>
+        {showComunas && (
+          <div className="comuna-list">
+            {COMUNAS.map((c) => (
+              <div key={c.id} className="comuna-row">
+                <span className={`route-badge ${c.riesgo === 'Muy alto' ? 'risk' : c.riesgo === 'Alto' ? 'warn' : 'safe'}`}>
+                  {c.riesgo}
+                </span>
+                <div>
+                  <strong>{c.nombre}</strong>
+                  <p>{c.detalle}</p>
+                  <span className="comuna-barrios">{c.barrios}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="safe-routes-serie">
+        <button className="link-btn" onClick={() => setShowSerie((v) => !v)}>
+          <FileText size={14} /> Serie de delitos 2018–2022
+          {showSerie ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </button>
+        {showSerie && (
+          <div className="serie-table-wrap">
+            <table className="serie-table">
+              <thead>
+                <tr>
+                  <th>Delito</th>
+                  <th>2018</th>
+                  <th>2019</th>
+                  <th>2020*</th>
+                  <th>2021</th>
+                  <th>2022</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SERIE.map((s) => (
+                  <tr key={s.delito}>
+                    <td>{s.delito}</td>
+                    <td>{s.v2018.toLocaleString('es-CO')}</td>
+                    <td>{s.v2019.toLocaleString('es-CO')}</td>
+                    <td>{s.v2020s1.toLocaleString('es-CO')}</td>
+                    <td>{s.v2021.toLocaleString('es-CO')}</td>
+                    <td>{s.v2022.toLocaleString('es-CO')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="serie-nota">* 2020 corresponde solo al primer semestre (enero–junio), por el corte del informe.</p>
+          </div>
+        )}
+      </section>
+
       <section className="safe-routes-sources">
         <button className="link-btn" onClick={() => setShowSources((v) => !v)}>
           <FileText size={14} /> Fuentes documentales ({FUENTES.length})
@@ -174,3 +257,4 @@ export default function SafeRoutesPanel({
     </div>
   );
 }
+
